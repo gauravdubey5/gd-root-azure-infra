@@ -59,25 +59,25 @@ All child modules are hosted in **private** repositories under `gauravdubey5` an
 
 | # | Module Block | Source Repository | Pinned Tag | Input Variable | Purpose |
 |---:|---|---|---:|---|---|
-| 1 | `module.rg` | [`gd-child-rg`](https://github.com/gauravdubey5/gd-child-rg) | `v1.0.4` | `var.rg` | Azure Resource Groups |
-| 2 | `module.vnet` | [`gd-child-vnet`](https://github.com/gauravdubey5/gd-child-vnet) | `v1.0.4` | `var.vnet` | Azure Virtual Networks |
-| 3 | `module.subnet` | [`gd-child-subnet`](https://github.com/gauravdubey5/gd-child-subnet) | `v1.0.4` | `var.subnets` | Subnets within Virtual Networks |
-| 4 | `module.nsg` | [`gd-child-nsg`](https://github.com/gauravdubey5/gd-child-nsg) | `v1.0.4` | `var.nsg` | Network Security Groups |
-| 5 | `module.route_table` | [`gd-child-route-table`](https://github.com/gauravdubey5/gd-child-route-table) | `v1.0.4` | `var.route_tables` | Route Tables, custom routes, and BGP propagation |
-| 6 | `module.pip` | [`gd-child-public-ip`](https://github.com/gauravdubey5/gd-child-public-ip) | `v1.0.4` | `var.pip` | Public IP addresses |
-| 7 | `module.nat_gateway` | [`gd-child-nat-gateway`](https://github.com/gauravdubey5/gd-child-nat-gateway) | `v1.0.4` | `var.nat_gateways` | NAT Gateways with Public IP and Subnet associations |
-| 8 | `module.nic` | [`gd-child-nic`](https://github.com/gauravdubey5/gd-child-nic) | `v1.0.4` | `var.nic` | Network Interfaces with subnet and Public IP lookups |
-| 9 | `module.lb` | [`gd-child-lb`](https://github.com/gauravdubey5/gd-child-lb) | `v1.0.0` | `var.load_balancers` | Azure Load Balancers, backend pools, and health probes |
-| 10 | `module.app_gateway` | [`gd-child-app-gateway`](https://github.com/gauravdubey5/gd-child-app-gateway) | `v1.0.0` | `var.application_gateways` | Application Gateways (v2) with HTTP listeners and routing rules |
-| 11 | `module.os_disk` | [`gd-child-os-disk`](https://github.com/gauravdubey5/gd-child-os-disk) | `v1.0.0` | `var.managed_disks` | Managed Disks and optional VM data disk attachments |
-| 12 | `module.vm` | [`gd-child-vm`](https://github.com/gauravdubey5/gd-child-vm) | `v1.0.0` | `var.virtual_machines` | Linux Virtual Machines with NIC lookups and SSH/password auth |
-| 13 | `module.vnet_peering` | [`gd-child-vnet-peering`](https://github.com/gauravdubey5/gd-child-vnet-peering) | `v1.0.0` | `var.vnet_peerings` | Virtual Network Peerings with ID or remote VNet name lookup |
-| 14 | `module.storage_account` | [`gd-child-storage-account`](https://github.com/gauravdubey5/gd-child-storage-account) | `v1.0.0` | `var.storage_accounts` | Storage Accounts (TLS 1.2, HTTPS-only, network rules) and containers |
-| 15 | `module.app_service_plan` | [`gd-child-app-services`](https://github.com/gauravdubey5/gd-child-app-services) | `v1.0.0` | `var.app_service_plans` | App Service Plans (`azurerm_service_plan`) for Linux/Windows apps |
-| 16 | `module.web_app` | [`gd-child-web-app`](https://github.com/gauravdubey5/gd-child-web-app) | `v1.0.0` | `var.web_apps` | Linux and Windows Web Apps with Managed Identity and HTTPS-only |
-| 17 | `module.postgresql_database` | [`gd-child-postgresql-database`](https://github.com/gauravdubey5/gd-child-postgresql-database) | `v1.0.0` | `var.postgresql_servers` | PostgreSQL Flexible Servers and logical databases |
-| 18 | `module.key_vault` | [`gd-child-keyvault`](https://github.com/gauravdubey5/gd-child-keyvault) | `v1.0.0` | `var.key_vaults` | Azure Key Vaults with RBAC authorization and network ACLs |
-| 19 | `module.private_endpoint` | [`gd-child-private-endpoint`](https://github.com/gauravdubey5/gd-child-private-endpoint) | `v1.0.0` | `var.private_endpoints` | Private Endpoints and Private DNS Zone Group associations |
+| 1 | `module.rg` | [`gd-child-rg`](https://github.com/gauravdubey5/gd-child-rg) | `v2.0.1` | `var.rg` | Azure Resource Groups |
+| 2 | `module.vnet` | [`gd-child-vnet`](https://github.com/gauravdubey5/gd-child-vnet) | `v2.0.1` | `var.vnet` | Azure Virtual Networks |
+| 3 | `module.subnet` | [`gd-child-subnet`](https://github.com/gauravdubey5/gd-child-subnet) | `v2.0.1` | `var.subnets` | Subnets within Virtual Networks |
+| 4 | `module.nsg` | [`gd-child-nsg`](https://github.com/gauravdubey5/gd-child-nsg) | `v2.0.1` | `var.nsg` | Network Security Groups |
+| 5 | `module.route_table` | [`gd-child-route-table`](https://github.com/gauravdubey5/gd-child-route-table) | `v2.0.1` | `var.route_tables` | Route Tables, custom routes, and BGP propagation |
+| 6 | `module.pip` | [`gd-child-public-ip`](https://github.com/gauravdubey5/gd-child-public-ip) | `v2.0.1` | `var.pip` | Public IP addresses |
+| 7 | `module.nat_gateway` | [`gd-child-nat-gateway`](https://github.com/gauravdubey5/gd-child-nat-gateway) | `v2.0.1` | `var.nat_gateways` | NAT Gateways with Public IP and Subnet associations |
+| 8 | `module.nic` | [`gd-child-nic`](https://github.com/gauravdubey5/gd-child-nic) | `v2.0.1` | `var.nic` | Network Interfaces with subnet and Public IP lookups |
+| 9 | `module.lb` | [`gd-child-lb`](https://github.com/gauravdubey5/gd-child-lb) | `v2.0.1` | `var.load_balancers` | Azure Load Balancers, backend pools, and health probes |
+| 10 | `module.app_gateway` | [`gd-child-app-gateway`](https://github.com/gauravdubey5/gd-child-app-gateway) | `v2.0.1` | `var.application_gateways` | Application Gateways (v2) with HTTP listeners and routing rules |
+| 11 | `module.os_disk` | [`gd-child-os-disk`](https://github.com/gauravdubey5/gd-child-os-disk) | `v2.0.1` | `var.managed_disks` | Managed Disks and optional VM data disk attachments |
+| 12 | `module.vm` | [`gd-child-vm`](https://github.com/gauravdubey5/gd-child-vm) | `v2.0.1` | `var.virtual_machines` | Linux Virtual Machines with NIC lookups and SSH/password auth |
+| 13 | `module.vnet_peering` | [`gd-child-vnet-peering`](https://github.com/gauravdubey5/gd-child-vnet-peering) | `v2.0.1` | `var.vnet_peerings` | Virtual Network Peerings with ID or remote VNet name lookup |
+| 14 | `module.storage_account` | [`gd-child-storage-account`](https://github.com/gauravdubey5/gd-child-storage-account) | `v2.0.1` | `var.storage_accounts` | Storage Accounts (TLS 1.2, HTTPS-only, network rules) and containers |
+| 15 | `module.app_service_plan` | [`gd-child-app-services`](https://github.com/gauravdubey5/gd-child-app-services) | `v2.0.1` | `var.app_service_plans` | App Service Plans (`azurerm_service_plan`) for Linux/Windows apps |
+| 16 | `module.web_app` | [`gd-child-web-app`](https://github.com/gauravdubey5/gd-child-web-app) | `v2.0.1` | `var.web_apps` | Linux and Windows Web Apps with Managed Identity and HTTPS-only |
+| 17 | `module.postgresql_database` | [`gd-child-postgresql-database`](https://github.com/gauravdubey5/gd-child-postgresql-database) | `v2.0.1` | `var.postgresql_servers` | PostgreSQL Flexible Servers and logical databases |
+| 18 | `module.key_vault` | [`gd-child-keyvault`](https://github.com/gauravdubey5/gd-child-keyvault) | `v2.0.1` | `var.key_vaults` | Azure Key Vaults with RBAC authorization and network ACLs |
+| 19 | `module.private_endpoint` | [`gd-child-private-endpoint`](https://github.com/gauravdubey5/gd-child-private-endpoint) | `v2.0.1` | `var.private_endpoints` | Private Endpoints and Private DNS Zone Group associations |
 
 > **Note:** Every child variable in [`variables.tf`](./variables.tf) (except `rg` and `vnet`) defaults to `{}`, allowing modules to be enabled selectively via `terraform.tfvars` without forcing unwanted resource provisioning.
 

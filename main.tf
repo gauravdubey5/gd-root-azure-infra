@@ -1,34 +1,34 @@
 # 1. Resource Group
 module "rg" {
-  source         = "git::https://github.com/gauravdubey5/gd-child-rg.git?ref=v1.0.4"
+  source         = "git::https://github.com/gauravdubey5/gd-child-rg.git?ref=v2.0.1"
   resource_group = var.rg
 }
 
 # 2. Virtual Network
 module "vnet" {
   depends_on      = [module.rg]
-  source          = "git::https://github.com/gauravdubey5/gd-child-vnet.git?ref=v1.0.4"
+  source          = "git::https://github.com/gauravdubey5/gd-child-vnet.git?ref=v2.0.1"
   virtual_network = var.vnet
 }
 
 # 3. Subnets
 module "subnet" {
   depends_on = [module.vnet]
-  source     = "git::https://github.com/gauravdubey5/gd-child-subnet.git?ref=v1.0.4"
+  source     = "git::https://github.com/gauravdubey5/gd-child-subnet.git?ref=v2.0.1"
   subnets    = var.subnets
 }
 
 # 4. Network Security Group
 module "nsg" {
   depends_on             = [module.rg]
-  source                 = "git::https://github.com/gauravdubey5/gd-child-nsg.git?ref=v1.0.4"
+  source                 = "git::https://github.com/gauravdubey5/gd-child-nsg.git?ref=v2.0.1"
   network_security_group = var.nsg
 }
 
 # 5. Route Table
 module "route_table" {
   for_each                      = var.route_tables
-  source                        = "git::https://github.com/gauravdubey5/gd-child-route-table.git?ref=v1.0.4"
+  source                        = "git::https://github.com/gauravdubey5/gd-child-route-table.git?ref=v2.0.1"
   name                          = each.value.name
   resource_group_name           = each.value.resource_group_name
   location                      = each.value.location
@@ -40,14 +40,14 @@ module "route_table" {
 # 6. Public IP
 module "pip" {
   depends_on = [module.rg]
-  source     = "git::https://github.com/gauravdubey5/gd-child-public-ip.git?ref=v1.0.4"
+  source     = "git::https://github.com/gauravdubey5/gd-child-public-ip.git?ref=v2.0.1"
   public_ip  = var.pip
 }
 
 # 7. NAT Gateway
 module "nat_gateway" {
   for_each                = var.nat_gateways
-  source                  = "git::https://github.com/gauravdubey5/gd-child-nat-gateway.git?ref=v1.0.4"
+  source                  = "git::https://github.com/gauravdubey5/gd-child-nat-gateway.git?ref=v2.0.1"
   name                    = each.value.name
   resource_group_name     = each.value.resource_group_name
   location                = each.value.location
@@ -62,83 +62,83 @@ module "nat_gateway" {
 # 8. Network Interface
 module "nic" {
   depends_on        = [module.rg, module.subnet, module.pip]
-  source            = "git::https://github.com/gauravdubey5/gd-child-nic.git?ref=v1.0.4"
+  source            = "git::https://github.com/gauravdubey5/gd-child-nic.git?ref=v2.0.1"
   network_interface = var.nic
 }
 
 # 9. Load Balancer
 module "lb" {
   depends_on     = [module.rg, module.pip, module.subnet]
-  source         = "git::https://github.com/gauravdubey5/gd-child-lb.git?ref=v1.0.0"
+  source         = "git::https://github.com/gauravdubey5/gd-child-lb.git?ref=v2.0.1"
   load_balancers = var.load_balancers
 }
 
 # 10. Application Gateway
 module "app_gateway" {
   depends_on           = [module.rg, module.pip, module.subnet]
-  source               = "git::https://github.com/gauravdubey5/gd-child-app-gateway.git?ref=v1.0.0"
+  source               = "git::https://github.com/gauravdubey5/gd-child-app-gateway.git?ref=v2.0.1"
   application_gateways = { for k, v in var.application_gateways : k => v if try(v.subnet_id, "") != "" && try(v.public_ip_address_id, "") != "" }
 }
 
 # 11. Managed Disks
 module "os_disk" {
   depends_on    = [module.rg]
-  source        = "git::https://github.com/gauravdubey5/gd-child-os-disk.git?ref=v1.0.0"
+  source        = "git::https://github.com/gauravdubey5/gd-child-os-disk.git?ref=v2.0.1"
   managed_disks = var.managed_disks
 }
 
 # 12. Virtual Machines
 module "vm" {
   depends_on       = [module.rg, module.nic]
-  source           = "git::https://github.com/gauravdubey5/gd-child-vm.git?ref=v1.0.0"
+  source           = "git::https://github.com/gauravdubey5/gd-child-vm.git?ref=v2.0.1"
   virtual_machines = var.virtual_machines
 }
 
 # 13. VNet Peering
 module "vnet_peering" {
   depends_on    = [module.vnet]
-  source        = "git::https://github.com/gauravdubey5/gd-child-vnet-peering.git?ref=v1.0.0"
+  source        = "git::https://github.com/gauravdubey5/gd-child-vnet-peering.git?ref=v2.0.1"
   vnet_peerings = var.vnet_peerings
 }
 
 # 14. Storage Account
 module "storage_account" {
   depends_on       = [module.rg]
-  source           = "git::https://github.com/gauravdubey5/gd-child-storage-account.git?ref=v1.0.0"
+  source           = "git::https://github.com/gauravdubey5/gd-child-storage-account.git?ref=v2.0.1"
   storage_accounts = var.storage_accounts
 }
 
 # 15. App Service Plan
 module "app_service_plan" {
   depends_on        = [module.rg]
-  source            = "git::https://github.com/gauravdubey5/gd-child-app-services.git?ref=v1.0.0"
+  source            = "git::https://github.com/gauravdubey5/gd-child-app-services.git?ref=v2.0.1"
   app_service_plans = var.app_service_plans
 }
 
 # 16. Web App
 module "web_app" {
   depends_on = [module.rg, module.app_service_plan, module.subnet]
-  source     = "git::https://github.com/gauravdubey5/gd-child-web-app.git?ref=v1.0.0"
+  source     = "git::https://github.com/gauravdubey5/gd-child-web-app.git?ref=v2.0.1"
   web_apps   = var.web_apps
 }
 
 # 17. PostgreSQL Database
 module "postgresql_database" {
   depends_on         = [module.rg, module.subnet]
-  source             = "git::https://github.com/gauravdubey5/gd-child-postgresql-database.git?ref=v1.0.0"
+  source             = "git::https://github.com/gauravdubey5/gd-child-postgresql-database.git?ref=v2.0.1"
   postgresql_servers = var.postgresql_servers
 }
 
 # 18. Key Vault
 module "key_vault" {
   depends_on = [module.rg]
-  source     = "git::https://github.com/gauravdubey5/gd-child-keyvault.git?ref=v1.0.0"
+  source     = "git::https://github.com/gauravdubey5/gd-child-keyvault.git?ref=v2.0.1"
   key_vaults = var.key_vaults
 }
 
 # 19. Private Endpoint
 module "private_endpoint" {
   depends_on        = [module.rg, module.subnet, module.storage_account, module.key_vault, module.postgresql_database, module.web_app]
-  source            = "git::https://github.com/gauravdubey5/gd-child-private-endpoint.git?ref=v1.0.0"
+  source            = "git::https://github.com/gauravdubey5/gd-child-private-endpoint.git?ref=v2.0.1"
   private_endpoints = var.private_endpoints
 }
