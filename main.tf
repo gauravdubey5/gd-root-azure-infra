@@ -77,7 +77,7 @@ module "lb" {
 module "app_gateway" {
   depends_on           = [module.rg, module.pip, module.subnet]
   source               = "git::https://github.com/gauravdubey5/gd-child-app-gateway.git?ref=v2.0.1"
-  application_gateways = { for k, v in var.application_gateways : k => v if try(v.subnet_id, "") != "" && try(v.public_ip_address_id, "") != "" }
+  application_gateways = var.application_gateways
 }
 
 # 11. Managed Disks

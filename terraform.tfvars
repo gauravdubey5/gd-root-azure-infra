@@ -33,11 +33,23 @@ subnets = {
     virtual_network_name = "dev-gd-linux-vnet"
     address_prefixes     = ["10.0.3.0/24"]
   }
+  subnet4 = {
+    name                 = "dev-gd-linux-subnet-appgw"
+    resource_group_name  = "dev-gd_linux_vm_rg"
+    virtual_network_name = "dev-gd-linux-vnet"
+    address_prefixes     = ["10.0.4.0/24"]
+  }
 }
 
 pip = {
   Public_IP1 = {
     name                = "dev-gd-linux-ip"
+    resource_group_name = "dev-gd_linux_vm_rg"
+    location            = "central india"
+    allocation_method   = "Static"
+  }
+  Public_IP2 = {
+    name                = "dev-gd-linux-appgw-ip"
     resource_group_name = "dev-gd_linux_vm_rg"
     location            = "central india"
     allocation_method   = "Static"
@@ -50,7 +62,7 @@ nic = {
     location                      = "central india"
     resource_group_name           = "dev-gd_linux_vm_rg"
     public_ip_name                = "dev-gd-linux-ip"
-    subnet_name                   = "dev-gd-linux-subnet"
+    subnet_name                   = "dev-gd-linux-subnet-frontend"
     ip_config_name                = "config123"
     virtual_network_name          = "dev-gd-linux-vnet"
     private_ip_address_allocation = "Dynamic"
@@ -99,13 +111,8 @@ nat_gateways = {
   }
 }
 
-load_balancers = {
-  lb1 = {
-    name                = "lb-dev-001"
-    resource_group_name = "dev-gd_linux_vm_rg"
-    location            = "central india"
-  }
-}
+# Disabled until a public_ip_address_id or subnet_id is supplied for frontend_ip_configuration
+load_balancers = {}
 
 
 application_gateways = {
@@ -113,9 +120,9 @@ application_gateways = {
     name                 = "appgw-dev-001"
     resource_group_name  = "dev-gd_linux_vm_rg"
     location             = "central india"
-    subnet_name          = "dev-gd-linux-subnet-frontend"
+    subnet_name          = "dev-gd-linux-subnet-appgw"
     virtual_network_name = "dev-gd-linux-vnet"
-    public_ip_name       = "dev-gd-linux-ip"
+    public_ip_name       = "dev-gd-linux-appgw-ip"
   }
 }
 
